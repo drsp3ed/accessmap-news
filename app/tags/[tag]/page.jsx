@@ -30,24 +30,6 @@ export default async function TagPage(props) {
           <PostCard key={post.route} post={post} />
         ))}
       </div>
-      <style jsx>{`
-        .tag-page {
-          max-width: 720px;
-          margin: 0 auto;
-          padding: 2rem 1.5rem 4rem;
-        }
-        .tag-page h1 {
-          font-size: 1.75rem;
-          font-weight: 700;
-          color: var(--accessmap-navy);
-          margin-bottom: 1.5rem;
-        }
-        .posts-list {
-          display: flex;
-          flex-direction: column;
-          gap: 1.5rem;
-        }
-      `}</style>
     </div>
   )
 }

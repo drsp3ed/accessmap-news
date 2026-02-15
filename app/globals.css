@@ -1,30 +1,52 @@
 /* AccessMap-inspired theme for Nextra Blog */
 :root {
-  /* AccessMap palette: deep blue, teal accent, clean neutrals */
-  --accessmap-navy: #0f172a;
+  /* Light mode: text #16404E, background unchanged, clickables use --accessmap-accent */
+  --accessmap-navy: #16404E;
+  --accessmap-text: #16404E;
   --accessmap-blue: #1e40af;
   --accessmap-teal: #0d9488;
-  --accessmap-slate: #334155;
-  --accessmap-muted: #64748b;
+  --accessmap-accent: #DA5F44; /* buttons, links, clickables – preserved in dark mode */
+  --accessmap-accent-hover: #c4543a;
+  --accessmap-slate: #16404E;
+  --accessmap-muted: #16404E;
   --accessmap-bg: #f8fafc;
   --accessmap-white: #ffffff;
-  /* Override Nextra theme to match */
   --nextra-primary-hue: 210;
   --nextra-primary-saturation: 80%;
 }
 
-[data-theme='dark'] {
+/* Dark mode: light text, dark bg, clickables keep accent color */
+[data-theme='dark'],
+html.dark {
   --accessmap-bg: #0f172a;
   --accessmap-navy: #f1f5f9;
+  --accessmap-text: #f1f5f9;
   --accessmap-slate: #cbd5e1;
   --accessmap-muted: #94a3b8;
 }
 
-/* Typography – clean, readable, accessible */
+/* Dark mode: next-themes uses attribute="class" and sets .dark on html (or a wrapper) */
+html.dark,
+html[data-theme='dark'] {
+  background: #0f172a !important;
+}
+/* When dark class is on html, body and the page: dark bg, light text (clickables stay accent) */
+html.dark body,
+html[data-theme='dark'] body {
+  background: #0f172a !important;
+  color: var(--accessmap-text);
+}
+/* If .dark is on an inner wrapper (some next-themes setups), make it fill and dark */
+body .dark {
+  background: #0f172a;
+  min-height: 100vh;
+}
+
+/* Typography – light mode #16404E, dark mode light gray */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--accessmap-bg);
-  color: var(--accessmap-navy);
+  color: var(--accessmap-text);
 }
 
 /* Navbar – AccessMap style */
@@ -39,36 +61,49 @@ body {
   border-bottom-color: rgba(248, 250, 252, 0.08);
 }
 
-/* Links and accents */
+/* Links and clickables – accent color */
 a {
-  color: var(--accessmap-blue);
+  color: var(--accessmap-accent);
 }
 
 a:hover {
-  color: var(--accessmap-teal);
+  color: var(--accessmap-accent-hover);
 }
 
 /* Buttons / CTAs */
 .nx-bg-primary-500,
 button[class*='primary'] {
-  background: var(--accessmap-teal) !important;
+  background: var(--accessmap-accent) !important;
 }
 
 .nx-bg-primary-500:hover {
-  background: var(--accessmap-blue) !important;
+  background: var(--accessmap-accent-hover) !important;
 }
 
-/* Headings */
+/* Nextra primary-colored links (post titles, nav, etc.) */
+a[href].nx-text-primary-600,
+.nx-text-primary-600 {
+  color: var(--accessmap-accent) !important;
+}
+a[href].nx-text-primary-600:hover,
+.nx-text-primary-600:hover {
+  color: var(--accessmap-accent-hover) !important;
+}
+
+/* Headings – light mode #16404E, dark mode light gray */
 h1, h2, h3 {
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--accessmap-navy);
+  color: var(--accessmap-text);
 }
 
 [data-theme='dark'] h1,
 [data-theme='dark'] h2,
-[data-theme='dark'] h3 {
-  color: var(--accessmap-navy);
+[data-theme='dark'] h3,
+html.dark h1,
+html.dark h2,
+html.dark h3 {
+  color: var(--accessmap-text);
 }
 
 /* Cards and post previews */
@@ -86,6 +121,195 @@ footer {
   color: var(--accessmap-muted);
 }
 
-[data-theme='dark'] footer {
+[data-theme='dark'] footer,
+html.dark footer {
   border-top-color: rgba(248, 250, 252, 0.08);
+}
+
+/* Prose / article content: use theme text color (links in content keep accent) */
+article,
+.x\:prose,
+[class*='prose'] {
+  color: var(--accessmap-text);
+}
+
+/* Homepage – AccessMap landing (no styled-jsx to keep Server Component) */
+.accessmap-home {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.accessmap-home .tagline {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accessmap-text);
+  margin-bottom: 0.5rem;
+}
+.accessmap-home .hero-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--accessmap-text);
+  margin: 0 0 1rem;
+}
+.accessmap-home .hero-subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--accessmap-text);
+  margin-bottom: 2rem;
+}
+.accessmap-home .hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.accessmap-home .btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.accessmap-home .btn-primary {
+  background: var(--accessmap-accent);
+  color: white;
+}
+.accessmap-home .btn-primary:hover {
+  background: var(--accessmap-accent-hover);
+}
+.accessmap-home .btn-secondary {
+  background: transparent;
+  color: var(--accessmap-accent);
+  border: 2px solid var(--accessmap-accent);
+}
+.accessmap-home .btn-secondary:hover {
+  background: var(--accessmap-accent);
+  color: white;
+}
+.accessmap-home .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin: 4rem 0;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+[data-theme='dark'] .accessmap-home .stats {
+  border-color: rgba(248, 250, 252, 0.08);
+}
+.accessmap-home .stat-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accessmap-teal);
+  margin-bottom: 0.25rem;
+}
+.accessmap-home .stat-label {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--accessmap-text);
+}
+.accessmap-home .mission {
+  margin: 4rem 0;
+}
+.accessmap-home .mission h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accessmap-text);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+.accessmap-home .mission p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--accessmap-text);
+}
+.accessmap-home .blog-preview {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: rgba(13, 148, 136, 0.06);
+  border-radius: 1rem;
+  border: 1px solid rgba(13, 148, 136, 0.15);
+}
+[data-theme='dark'] .accessmap-home .blog-preview {
+  background: rgba(13, 148, 136, 0.12);
+  border-color: rgba(13, 148, 136, 0.25);
+}
+.accessmap-home .blog-preview h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accessmap-text);
+  margin-bottom: 0.5rem;
+}
+.accessmap-home .blog-preview p {
+  font-size: 0.9375rem;
+  color: var(--accessmap-text);
+  margin-bottom: 1rem;
+}
+
+/* Posts list page (no styled-jsx to keep Server Component) */
+.posts-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.posts-page .posts-header {
+  margin-bottom: 2rem;
+}
+.posts-page .posts-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accessmap-text);
+  margin: 0 0 0.5rem;
+}
+.posts-page .posts-header p {
+  font-size: 1rem;
+  color: var(--accessmap-text);
+  margin: 0;
+}
+.posts-page .tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.posts-page .tag-pill {
+  font-size: 0.875rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(218, 95, 68, 0.15);
+  color: var(--accessmap-accent);
+  border-radius: 9999px;
+  text-decoration: none;
+}
+.posts-page .tag-pill:hover {
+  background: rgba(218, 95, 68, 0.25);
+}
+.posts-page .posts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Tag page (no styled-jsx to keep Server Component) */
+.tag-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.tag-page h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accessmap-text);
+  margin-bottom: 1.5rem;
+}
+.tag-page .posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }

@@ -1,10 +1,5 @@
 # AccessMap Blog
-
-A simple blog website with the same design language as [accessmap.az](https://accessmap.az), built with **Next.js**, **Nextra**, and markdown-based posts.
-
 ## Features
-
-- **AccessMap-inspired design** – Navy, teal, and clean typography (Inter font)
 - **Nextra blog theme** – Markdown/MDX posts with frontmatter (title, date, tags, author, description)
 - **Homepage** – Hero section, stats, mission, and blog CTA
 - **Blog index** – `/posts` with post cards and tag filters

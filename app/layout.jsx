@@ -1,6 +1,6 @@
-import { Footer, Layout, Navbar, ThemeSwitch } from 'nextra-theme-blog'
-import { Head, Search } from 'nextra/components'
-import { getPageMap } from 'nextra/page-map'
+import { Footer, Layout } from 'nextra-theme-blog'
+import { Head } from 'nextra/components'
+import { BlogShell } from './blog-client'
 import 'nextra-theme-blog/style.css'
 import './globals.css'
 
@@ -14,9 +14,13 @@ export const metadata = {
   },
 }
 
-export default async function RootLayout({ children }) {
-  const rawMap = await getPageMap()
-  const pageMap = Array.isArray(rawMap) && rawMap.length > 0 ? rawMap : [{ route: '/', name: 'index', title: 'Home' }]
+// Static nav for the blog – avoids importing nextra/page-map in the layout (which pulls in client-only)
+const PAGE_MAP = [
+  { route: '/', name: 'index', title: 'Home' },
+  { route: '/posts', name: 'posts', title: 'Blog' },
+]
+
+export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <Head>
@@ -49,9 +53,7 @@ export default async function RootLayout({ children }) {
             />
           }
         >
-          <Navbar pageMap={pageMap} />
-          <ThemeSwitch />
-          <Search />
+          <BlogShell pageMap={PAGE_MAP} />
           {children}
         </Layout>
       </body>
