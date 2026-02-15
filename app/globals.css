@@ -1,0 +1,91 @@
+/* AccessMap-inspired theme for Nextra Blog */
+:root {
+  /* AccessMap palette: deep blue, teal accent, clean neutrals */
+  --accessmap-navy: #0f172a;
+  --accessmap-blue: #1e40af;
+  --accessmap-teal: #0d9488;
+  --accessmap-slate: #334155;
+  --accessmap-muted: #64748b;
+  --accessmap-bg: #f8fafc;
+  --accessmap-white: #ffffff;
+  /* Override Nextra theme to match */
+  --nextra-primary-hue: 210;
+  --nextra-primary-saturation: 80%;
+}
+
+[data-theme='dark'] {
+  --accessmap-bg: #0f172a;
+  --accessmap-navy: #f1f5f9;
+  --accessmap-slate: #cbd5e1;
+  --accessmap-muted: #94a3b8;
+}
+
+/* Typography – clean, readable, accessible */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--accessmap-bg);
+  color: var(--accessmap-navy);
+}
+
+/* Navbar – AccessMap style */
+.nx-bg-white\[\.9\] {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='dark'] .nx-bg-white\[\.9\] {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-bottom-color: rgba(248, 250, 252, 0.08);
+}
+
+/* Links and accents */
+a {
+  color: var(--accessmap-blue);
+}
+
+a:hover {
+  color: var(--accessmap-teal);
+}
+
+/* Buttons / CTAs */
+.nx-bg-primary-500,
+button[class*='primary'] {
+  background: var(--accessmap-teal) !important;
+}
+
+.nx-bg-primary-500:hover {
+  background: var(--accessmap-blue) !important;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accessmap-navy);
+}
+
+[data-theme='dark'] h1,
+[data-theme='dark'] h2,
+[data-theme='dark'] h3 {
+  color: var(--accessmap-navy);
+}
+
+/* Cards and post previews */
+.nx-rounded-2xl {
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='dark'] .nx-rounded-2xl {
+  border-color: rgba(248, 250, 252, 0.08);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  color: var(--accessmap-muted);
+}
+
+[data-theme='dark'] footer {
+  border-top-color: rgba(248, 250, 252, 0.08);
+}
